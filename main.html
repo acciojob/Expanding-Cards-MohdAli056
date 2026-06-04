@@ -1,16 +1,104 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expanding Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #333;
+        }
+        
+        .container{
+            display: flex;
+            width: 90vw;
+            max-width: 1200px;
+            height: 80vh;
+            gap: 10px;
+        }
+        
+        .panel{
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: flex 0.7s ease-in-out;
+        }
+        
+        .panel.active {
+            flex: 5;
+        }
+        
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        p{
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out 0.4s;
+        }
+        
+        .panel.active p {
+            opacity: 1;
+        }
+        
+    </style>
 </head>
-
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
-
+    <div class="container">
+        <div class="panel" id="panel-1"><img src="https://images.unsplash.com/photo-1558979158-65a1eaa08691?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80"/>
+            <p class="img-text">Explore the world</p>
+        </div>
+        <div class="panel" id="panel-2"><img src="https://images.unsplash.com/photo-1572276596237-5db2c3e16c5d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80"/>
+            <p class="img-text">Wild Forest</p>
+        </div>
+        <div class="panel" id="panel-3"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1353&q=80"/>
+            <p class="img-text">City on Winter</p>
+        </div>
+        <div class="panel" id="panel-4"><img src="https://images.unsplash.com/photo-1551009175-8a68da93d5f9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1351&q=80"/>
+            <p class="img-text">Mountain Cloud</p>
+        </div>
+        <div class="panel" id="panel-5"><img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80"/>
+            <p class="img-text">Sunny Beach</p>
+        </div>
+    </div>
+    
+    <script>
+        const panels = document.querySelectorAll('.panel');
+        
+        // Set first panel as active by default
+        panels[0].classList.add('active');
+        
+        // Add click event listener to each panel
+        panels.forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                // Remove active class from all panels
+                panels.forEach(p => p.classList.remove('active'));
+                // Add active class to clicked panel
+                panel.classList.add('active');
+            });
+        });
+    </script>
 </body>
-
 </html>
